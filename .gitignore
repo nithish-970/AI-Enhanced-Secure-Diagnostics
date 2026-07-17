@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Upload folder
+uploads/
+
+# Trained models
+code_guideline_model/
+
+# Training checkpoints
+checkpoint-*/
+
+# Compiled files
+*.exe
+*.o
+*.obj
+
+# OS files
+Thumbs.db
+.DS_Store
+
+.idea/

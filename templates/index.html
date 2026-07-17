@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Error Rewriter</title>
+
+    <!-- Professional Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background: #10131A;
+            color: #E4E6EB;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #1F2937;
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 30px auto;
+            background: #1C1F26;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.5);
+        }
+
+        .upload-box {
+            background: #2B3240;
+            border: 2px dashed #4B5563;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 18px;
+            color: #AEB6C1;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            border-color: #60A5FA;
+            color: #60A5FA;
+        }
+
+        .btn {
+            background: #2563EB;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #1E40AF;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-top: 30px;
+            font-weight: 600;
+            color: #93C5FD;
+        }
+
+        .result-box {
+            background: #111418;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 8px;
+            border-left: 4px solid #2563EB;
+            white-space: pre-wrap;
+        }
+
+        .flow-box {
+            background: #0F172A;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #22C55E;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">🔐 AI-Based Secure Error Diagnostic Rewriter</div>
+
+<div class="container">
+
+    <form action="/process" method="POST" enctype="multipart/form-data">
+        <label class="upload-box">
+            Click to Upload C/C++ File<br><br>
+            <input type="file" name="file" style="display:none" required>
+        </label>
+
+        <button class="btn">Analyze File</button>
+    </form>
+
+    {% if flow %}
+    <div class="section-title">🔄 Processing Flow</div>
+    <div class="flow-box">{{ flow }}</div>
+    {% endif %}
+
+    {% if compiler_errors %}
+    <div class="section-title">⚠ Compiler Errors Detected</div>
+    <div class="result-box">{{ compiler_errors }}</div>
+    {% endif %}
+
+    {% if categories %}
+    <div class="section-title">📊 Error Categories</div>
+    <div class="result-box">{{ categories }}</div>
+    {% endif %}
+
+    {% if rewrites %}
+    <div class="section-title">🤖 AI Rewritten Diagnostics</div>
+    <div class="result-box">{{ rewrites }}</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
